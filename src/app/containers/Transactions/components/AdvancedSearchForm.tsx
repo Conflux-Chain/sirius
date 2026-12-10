@@ -16,6 +16,8 @@ import {
   getTokenListByAddress,
 } from './DebounceTokenSelect';
 import moment from 'moment';
+import type { TopicOption } from '@cfxjs/sirius-next-common/dist/components/EventLog/topicOptions';
+import { Topic0Input } from '@cfxjs/sirius-next-common/dist/components/EventLog/Topic0Input';
 import { useTranslation } from 'react-i18next';
 import { translations } from 'locales/i18n';
 import {
@@ -49,6 +51,7 @@ export interface AdvancedSearchFormProps {
   fromEpoch?: SearchFormItemsProps;
   toEpoch?: SearchFormItemsProps;
   topic0?: SearchFormItemsProps;
+  topicOptions?: TopicOption[];
 }
 
 interface QueryProps {
@@ -225,7 +228,10 @@ const normalizeTokenArray = (
 };
 
 // @todo, props should be changed to Array like, easy to sort filter items
-export const AdvancedSearchForm = (props: AdvancedSearchFormProps) => {
+export const AdvancedSearchForm = ({
+  topicOptions,
+  ...props
+}: AdvancedSearchFormProps) => {
   const { t, i18n } = useTranslation();
   const { pathname, search } = useLocation();
   const query = qs.parse(search);
@@ -930,10 +936,11 @@ export const AdvancedSearchForm = (props: AdvancedSearchFormProps) => {
           <Form.Item
             name="topic0"
             label={t(translations.general.advancedSearch.label.topic0)}
-            normalize={value => value.trim()}
+            normalize={value => (value ?? '').trim()}
+            validateTrigger="onBlur"
             rules={[eventLogRule('topic0')]}
           >
-            <Input placeholder="0x..." allowClear />
+            <Topic0Input options={topicOptions} />
           </Form.Item>
         </Col>,
       );
@@ -977,7 +984,7 @@ export const AdvancedSearchForm = (props: AdvancedSearchFormProps) => {
 
     return children;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fromOrToValue, search, i18n.language]);
+  }, [fromOrToValue, search, i18n.language, topicOptions]);
 
   return (
     <StyledAdvancedFormWrapper>
