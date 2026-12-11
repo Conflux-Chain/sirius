@@ -10,7 +10,6 @@ import './polyfills';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import * as serviceWorker from 'serviceWorker';
-import { RecoilRoot } from 'recoil';
 import { FluentConfluxProvider } from '@cfx-kit/react-utils/dist/AccountManagePlugins';
 import { registerWallet } from '@cfx-kit/react-utils/dist/AccountManage';
 import 'sanitize.css/sanitize.css';
@@ -35,11 +34,9 @@ interface Props {
 }
 const ConnectedApp = ({ Component }: Props) => (
   <HelmetProvider>
-    <RecoilRoot>
-      <React.StrictMode>
-        <Component />
-      </React.StrictMode>
-    </RecoilRoot>
+    <React.StrictMode>
+      <Component />
+    </React.StrictMode>
   </HelmetProvider>
 );
 

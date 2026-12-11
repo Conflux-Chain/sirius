@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { translations } from 'locales/i18n';
 import { formatNumber, processSponsorStorage } from 'utils';
@@ -90,14 +89,6 @@ const SponsorStorage = ({ children, storageUsed, storageQuota }: Props) => {
       </Popover>
     </StyledSponsorStorageWrapper>
   );
-};
-
-SponsorStorage.defaultProps = {
-  shown: false,
-};
-
-SponsorStorage.propTypes = {
-  shown: PropTypes.bool,
 };
 
 const StyledSponsorStorageContentWrapper = styled.div`

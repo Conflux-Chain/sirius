@@ -7,7 +7,7 @@ import { PageHeader } from '@cfxjs/sirius-next-common/dist/components/PageHeader
 import { accountColunms, utils as tableColumnsUtils } from 'utils/tableColumns';
 import styled from 'styled-components';
 import { Select } from '@cfxjs/sirius-next-common/dist/components/Select';
-import { useLocation, useHistory } from 'react-router';
+import { useLocation, useHistory } from 'react-router-dom';
 import queryString from 'query-string';
 import { usePortal } from 'utils/hooks/usePortal';
 import { CoreAddressContainer } from '@cfxjs/sirius-next-common/dist/components/AddressContainer/CoreAddressContainer';

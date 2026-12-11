@@ -22,17 +22,17 @@ Hi! We are really excited that you are interested in contributing to Conflux. Be
 
 - It's OK to have multiple small commits as you work on the PR - GitHub will automatically squash it before merging.
 
-- Make sure `yarn test` and `yarn lint` passes. (see [development setup](#development-setup))
+- Run the checks in the [development setup](#development-setup) before submitting a PR.
 
 - If adding a new feature:
 
-  - Add accompanying test case.
+  - Describe how to verify the new behavior.
   - Provide a convincing reason to add this feature. Ideally, you should open a suggestion issue and have it approved before working on it.
 
 - If fixing bug:
   - If you are resolving a special issue, add `(fix #xxxx[,#xxxx])` (#xxxx is the issue id) in your PR title for a better release log, e.g. `update entities encoding/decoding (fix #3899)`.
   - Provide a detailed description of the bug in the PR. Live demo preferred.
-  - Add appropriate test coverage if applicable.
+  - Include steps to reproduce the bug and verify the fix.
 
 ## Development Setup
 
@@ -56,16 +56,15 @@ Please use yarn instead of npm.
 # serve watch and auto re-build the site
 $ yarn start:core
 
-# watch and auto re-run unit tests
-$ yarn test
+# check types and lint the source
+$ yarn checkTs
+$ yarn lint
 
 # build the site
 $ yarn build
 ```
 
 There are some other scripts available in the `scripts` section of the `package.json` file.
-
-Run `yarn checkTs`, `yarn lint`, and `CI=true yarn test --watchAll=false --runInBand --coverage` before submitting a PR. Although the same tests will be run against your PR on the CI server, it is better to have it working locally.
 
 ## Project Structure
 
