@@ -130,55 +130,47 @@ module.exports = function (config, mode) {
     ),
     'react-i18next': path.resolve(__dirname, 'node_modules/react-i18next'),
     'bignumber.js': path.resolve(__dirname, 'node_modules/bignumber.js'),
-    destr: path.resolve(__dirname, 'node_modules/destr/dist/index.mjs'),
   };
-  config.module.rules.push(
-    {
-      test: /\.m?js$/,
-      include: [
-        path.resolve(__dirname, 'node_modules/@cfxjs/use-wallet-react'),
-        path.resolve(__dirname, 'node_modules/@cfx-kit/react-utils'),
-        path.resolve(__dirname, 'node_modules/@cfx-kit/dapp-utils'),
-        path.resolve(__dirname, 'node_modules/viem'),
-        path.resolve(__dirname, 'node_modules/cive'),
-        /[\\/]node_modules[\\/]ox[\\/]/,
-        path.resolve(__dirname, 'node_modules/@msgpack/msgpack'),
-        path.resolve(__dirname, 'node_modules/es-toolkit'),
-        path.resolve(__dirname, 'node_modules/query-string'),
-        path.resolve(__dirname, 'node_modules/filter-obj'),
-      ],
-      use: {
-        loader: 'babel-loader',
-        options: {
-          presets: [
-            [
-              '@babel/preset-env',
-              {
-                modules: false,
-                include: [
-                  'transform-numeric-separator',
-                  'transform-unicode-sets-regex',
-                  'transform-class-properties',
-                  'transform-private-methods',
-                  'transform-export-namespace-from',
-                  'transform-logical-assignment-operators',
-                  'transform-nullish-coalescing-operator',
-                  'transform-optional-chaining',
-                  'transform-private-property-in-object',
-                  'transform-class-static-block',
-                ],
-              },
-            ],
+  config.module.rules.push({
+    test: /\.m?js$/,
+    include: [
+      path.resolve(__dirname, 'node_modules/@cfxjs/use-wallet-react'),
+      path.resolve(__dirname, 'node_modules/@cfx-kit/react-utils'),
+      path.resolve(__dirname, 'node_modules/@cfx-kit/dapp-utils'),
+      path.resolve(__dirname, 'node_modules/viem'),
+      path.resolve(__dirname, 'node_modules/cive'),
+      /[\\/]node_modules[\\/]ox[\\/]/,
+      path.resolve(__dirname, 'node_modules/@msgpack/msgpack'),
+      path.resolve(__dirname, 'node_modules/es-toolkit'),
+      path.resolve(__dirname, 'node_modules/query-string'),
+      path.resolve(__dirname, 'node_modules/filter-obj'),
+    ],
+    use: {
+      loader: 'babel-loader',
+      options: {
+        presets: [
+          [
+            '@babel/preset-env',
+            {
+              modules: false,
+              include: [
+                'transform-numeric-separator',
+                'transform-unicode-sets-regex',
+                'transform-class-properties',
+                'transform-private-methods',
+                'transform-export-namespace-from',
+                'transform-logical-assignment-operators',
+                'transform-nullish-coalescing-operator',
+                'transform-optional-chaining',
+                'transform-private-property-in-object',
+                'transform-class-static-block',
+              ],
+            },
           ],
-        },
+        ],
       },
     },
-    {
-      test: /\.mjs$/,
-      include: [path.resolve(__dirname, 'node_modules/destr')],
-      type: 'javascript/auto',
-    },
-  );
+  });
 
   if (mode === 'production') {
     config.resolve.alias['js-conflux-sdk'] = path.resolve(
@@ -276,19 +268,3 @@ module.exports.devServer = createConfig => (proxy, allowedHost) => {
   };
   return config;
 };
-
-// react-app-rewired concatenates package.json Jest arrays with CRA defaults.
-// Replace the ignore rule here so the default cannot block these ESM packages.
-module.exports.jest = config => ({
-  ...config,
-  moduleNameMapper: {
-    ...config.moduleNameMapper,
-    '^react$': require.resolve('react'),
-    '^swr$': require.resolve('swr'),
-    '^swr/immutable$': require.resolve('swr/immutable'),
-  },
-  transformIgnorePatterns: [
-    '[/\\\\]node_modules[/\\\\](?!(?:query-string|filter-obj|split-on-first|@cfxjs[/\\\\]sirius-next-common)[/\\\\]).+\\.(js|jsx|mjs|cjs|ts|tsx)$',
-    '^.+\\.module\\.(css|sass|scss)$',
-  ],
-});

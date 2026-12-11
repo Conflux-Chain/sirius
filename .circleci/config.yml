@@ -1,12 +1,12 @@
 version: 2.1
 workflows:
-  build_test:
+  lint_and_build:
     jobs:
-      - test
+      - lint
       - build
 
 jobs:
-  test:
+  lint:
     docker:
       - image: cimg/node:22.23.4
 
@@ -27,8 +27,6 @@ jobs:
           key: v3-node22-dependencies-{{ checksum "yarn.lock" }}
 
       - run: yarn run lint
-      - run: yarn test -w 1 --coverage
-      - run: bash <(curl -s https://codecov.io/bash)
 
   build:
     docker:

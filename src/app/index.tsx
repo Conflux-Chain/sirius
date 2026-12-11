@@ -80,7 +80,6 @@ import { NFTChecker } from './containers/NFTChecker/Loadable';
 import { CNS } from './containers/CNS/Loadable';
 import { Approval } from './containers/Approval/Loadable';
 import { NFTDetail } from './containers/NFTDetail/Loadable';
-import ScanBenchmark from './containers/_Benchmark';
 import {
   Chart,
   BlockTime,
@@ -699,11 +698,6 @@ export function App() {
                           exact
                           path={['/approval']}
                           component={Approval}
-                        />
-                        <Route
-                          exact
-                          path="/_benchmark"
-                          component={ScanBenchmark}
                         />
                         {IS_FC_ENABLED && (
                           <Route exact path="/fccfx" component={FCCFX} />
