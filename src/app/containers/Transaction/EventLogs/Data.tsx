@@ -51,7 +51,7 @@ const SelectedLine = ({
       {index === undefined ? null : <span className="index">{index + 1}</span>}
       {select ? (
         <Select
-          className="select selectMulti"
+          className="select"
           disableMatchWidth={true}
           size="small"
           value={selected}
@@ -103,6 +103,7 @@ const decodeData = (value, type) => {
 };
 
 const StyledSelectItemWrapper = styled.div`
+  min-height: 2rem;
   margin-bottom: 5px;
   display: flex;
   align-items: center;
@@ -266,10 +267,6 @@ const StyledDataWrapper = styled.div`
 
   .with-abi {
     padding-right: 100px;
-  }
-
-  .selectMulti {
-    position: relative !important;
   }
 
   .select {
