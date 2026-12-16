@@ -161,8 +161,6 @@ export const logs = ({ contractInfo, implementContractInfo }) => ({
 });
 
 const StyledEventLogWrapper = styled.div`
-  padding: 0.7143rem 0;
-
   .topic-item {
     align-items: flex-start;
     .index,
