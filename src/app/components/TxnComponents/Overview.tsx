@@ -99,7 +99,9 @@ export const Overview = ({ data }) => {
       <Description
         vertical
         size="tiny"
-        title={t(translations.transaction.epochConfirmations)}
+        title={t(translations.transaction.epochConfirmations, {
+          replace: { count: '' },
+        })}
       >
         <span className="overview-confirmedEpochCount">
           {t(translations.transaction.epochConfirmations, {
@@ -131,7 +133,7 @@ export const Overview = ({ data }) => {
       <Description
         vertical
         size="tiny"
-        title={t(translations.transaction.nonce)}
+        title={t(translations.transaction.nonce, { num: '' })}
         noBorder
       >
         <Nonce nonce={nonce} position={transactionIndex}></Nonce>
