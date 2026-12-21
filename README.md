@@ -53,6 +53,10 @@ yarn build REACT_APP_CORE_TESTNET=true
 
 > the config file is in `src/env/core/xxx.ts`
 
+At startup, a valid cached network ID takes precedence over `ENV_NETWORK_ID`.
+Both numbers and decimal digit strings must represent an integer from 1 to
+4,294,967,294. A valid `/v1/frontend` config change takes effect after a page reload.
+
 ```ts
 // src/env/core/xxx.ts
 export const ENV_NETWORK_ID = 1029;
@@ -114,7 +118,7 @@ export const ENV_LOGO = logo;
    ```
 3. use the chain config in the `src/env/index.ts` file
    ```ts
-   const ENV_CONFIG = (() => {
+   const selectedConfig: ENVConfig = (() => {
      const IS_DEMO_MAINNET =
        process.env.REACT_APP_DEMO_MAINNET === 'true' ||
        /^((www[.-])|(demoscan[.]))/.test(window.location.hostname);
