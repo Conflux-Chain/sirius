@@ -1,6 +1,5 @@
 import ENV_CONFIG, { DOMAIN, IS_STAGE } from 'env';
 import SDK from 'js-conflux-sdk/dist/js-conflux-sdk.umd.min.js';
-import lodash from 'lodash';
 import { LOCALSTORAGE_KEYS_MAP } from '@cfxjs/sirius-next-common/dist/utils/constants';
 import { NetworksType } from '@cfxjs/sirius-next-common/dist/store/types';
 
@@ -18,17 +17,7 @@ interface ContractsType {
   zero: string;
 }
 
-export const NETWORK_ID = (() => {
-  let networkId = ENV_CONFIG.ENV_NETWORK_ID;
-  let cacheNetworkId = Number(
-    localStorage.getItem(LOCALSTORAGE_KEYS_MAP.networkId),
-  );
-
-  if (lodash.isFinite(cacheNetworkId)) {
-    networkId = Number(cacheNetworkId);
-  }
-  return networkId;
-})();
+export const NETWORK_ID = ENV_CONFIG.ENV_NETWORK_ID;
 
 export const HIDE_IN_DOT_NET =
   /.net$/.test(window.location.host) &&
