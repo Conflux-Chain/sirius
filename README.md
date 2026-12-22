@@ -7,14 +7,16 @@ Source code of [Conflux Scan](https://confluxscan.org)
 ## environment
 
 ```
-node >= 18.18.2
-npm >= 9.8.1
+Node.js 22.x (>= 22.12.0; .nvmrc, Docker and CI use 22.23.4)
+Yarn Classic 1.22.x
 ```
 
 ## install
 
 ```bash
-yarn install
+nvm install
+nvm use
+yarn install --frozen-lockfile
 ```
 
 ## development
@@ -50,6 +52,10 @@ yarn build REACT_APP_CORE_TESTNET=true
 ## config
 
 > the config file is in `src/env/core/xxx.ts`
+
+At startup, a valid cached network ID takes precedence over `ENV_NETWORK_ID`.
+Both numbers and decimal digit strings must represent an integer from 1 to
+4,294,967,294. A valid `/v1/frontend` config change takes effect after a page reload.
 
 ```ts
 // src/env/core/xxx.ts
@@ -112,7 +118,7 @@ export const ENV_LOGO = logo;
    ```
 3. use the chain config in the `src/env/index.ts` file
    ```ts
-   const ENV_CONFIG = (() => {
+   const selectedConfig: ENVConfig = (() => {
      const IS_DEMO_MAINNET =
        process.env.REACT_APP_DEMO_MAINNET === 'true' ||
        /^((www[.-])|(demoscan[.]))/.test(window.location.hostname);

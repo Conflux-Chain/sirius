@@ -1,12 +1,14 @@
 import * as CORESPACE_MAINNET_CONFIG from './core/mainnet';
 import * as CORESPACE_TESTNET_CONFIG from './core/testnet';
 import * as CORESPACE_DEVNET_CONFIG from './core/devnet';
+import { useEnv } from '@cfxjs/sirius-next-common/dist/store/index';
+import { getInitialNetworkId } from '@cfxjs/sirius-next-common/dist/utils/networkId';
 import { CHAIN_TYPES, NETWORK_TYPES, ENVConfig } from './types';
 
 const DEFAULT_NETWORK_CONFIG = CORESPACE_MAINNET_CONFIG;
 let isCustom = false;
 
-const ENV_CONFIG: ENVConfig = (() => {
+const selectedConfig: ENVConfig = (() => {
   if (window.customConfig && typeof window.customConfig === 'object') {
     isCustom = true;
     return window.customConfig as ENVConfig;
@@ -31,6 +33,13 @@ const ENV_CONFIG: ENVConfig = (() => {
   isCustom = true;
   return DEFAULT_NETWORK_CONFIG;
 })();
+
+const ENV_CONFIG: ENVConfig = {
+  ...selectedConfig,
+  ENV_NETWORK_ID: getInitialNetworkId(selectedConfig.ENV_NETWORK_ID),
+};
+
+useEnv.getState().SET_ENV_CONFIG(ENV_CONFIG);
 
 export * from './env-constants';
 export * from './types';

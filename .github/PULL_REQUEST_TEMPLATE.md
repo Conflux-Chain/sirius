@@ -8,9 +8,9 @@
 
 <!-- E.g. a bugfix, feature, refactoring, build related change, etc… -->
 
-**Did you add tests for your changes?**
+**How did you verify your changes?**
 
-<!-- Note that we won't merge your changes if you don't add tests -->
+<!-- List the checks you ran and any manual verification steps. -->
 
 **Does this PR introduce a breaking change?**
 

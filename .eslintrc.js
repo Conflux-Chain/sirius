@@ -6,23 +6,17 @@ const prettierOptions = JSON.parse(
 );
 
 module.exports = {
-  extends: [
-    'react-app',
-    'prettier',
-    'prettier/react',
-    'prettier/@typescript-eslint',
-  ],
-  plugins: ['prettier', 'import'],
+  extends: ['react-app', 'prettier'],
+  plugins: ['prettier'],
   rules: {
     'prettier/prettier': ['error', prettierOptions],
-    'react-hooks/exhaustive-deps': [
-      'warn',
-      {
-        additionalHooks: 'useRecoilCallback',
-      },
-    ],
   },
   overrides: [
+    {
+      files: ['**/*.d.ts'],
+      // TypeScript module augmentation uses side-effect React imports.
+      rules: { 'react/no-typos': 'off' },
+    },
     {
       files: ['**/*.ts?(x)'],
       rules: { 'prettier/prettier': ['warn', prettierOptions] },

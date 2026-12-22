@@ -5,13 +5,13 @@
  * code.
  */
 
-// import 'react-app-polyfill/ie11';
-import 'react-app-polyfill/stable';
+import './polyfills';
+// Initialize the network before app modules and wallet providers load.
+import ENV_CONFIG, { IS_MAINNET, IS_TESTNET } from 'env';
 
 import React from 'react';
 import ReactDOM from 'react-dom';
 import * as serviceWorker from 'serviceWorker';
-import { RecoilRoot } from 'recoil';
 import { FluentConfluxProvider } from '@cfx-kit/react-utils/dist/AccountManagePlugins';
 import { registerWallet } from '@cfx-kit/react-utils/dist/AccountManage';
 import 'sanitize.css/sanitize.css';
@@ -25,7 +25,6 @@ import { HelmetProvider } from 'react-helmet-async';
 
 // Initialize languages
 import 'locales/i18n';
-import ENV_CONFIG, { IS_MAINNET, IS_TESTNET } from 'env';
 
 registerWallet(FluentConfluxProvider);
 
@@ -36,11 +35,9 @@ interface Props {
 }
 const ConnectedApp = ({ Component }: Props) => (
   <HelmetProvider>
-    <RecoilRoot>
-      <React.StrictMode>
-        <Component />
-      </React.StrictMode>
-    </RecoilRoot>
+    <React.StrictMode>
+      <Component />
+    </React.StrictMode>
   </HelmetProvider>
 );
 
@@ -72,7 +69,7 @@ if (module.hot) {
 
 render(App);
 
-const currentVersion = 'v2.17.0';
+const currentVersion = 'v3.0.0';
 
 const brand = `
 ┌─┐┌─┐┌┐┌┌─┐┬  ┬ ┬─┐ ┬  ┌─┐┌─┐┌─┐┌┐┌ ${currentVersion}
