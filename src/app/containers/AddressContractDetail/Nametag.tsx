@@ -14,6 +14,8 @@ const Nametag = ({ address }) => {
   const { t } = useTranslation();
   const nametags = useNametag([address]);
   const nametag = nametags[address];
+  // Older nametag records can return an empty string for labels.
+  const labels = Array.isArray(nametag?.labels) ? nametag.labels : [];
   const nameTag = nametag?.nameTag;
   const { label: labelOfNametag } = useMemo(
     () => getLabelInfo(nameTag, 'nametag'),
@@ -65,7 +67,7 @@ const Nametag = ({ address }) => {
         </Tooltip>
       )}
 
-      {nametag?.labels?.map(label => (
+      {labels.map(label => (
         <StyledLabelWrapper
           key={label}
           show
