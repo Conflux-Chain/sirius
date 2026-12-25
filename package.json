@@ -5,7 +5,7 @@
   "dependencies": {
     "@ant-design/icons": "4.7.0",
     "@cfx-kit/dapp-utils": "0.2.15",
-    "@cfx-kit/react-utils": "0.0.65",
+    "@cfx-kit/react-utils": "0.0.71",
     "@cfxjs/antd": "1.0.6",
     "@cfxjs/react-ui": "2.0.0-alpha.15",
     "@cfxjs/sirius-next-common": "0.11.0",
@@ -136,6 +136,7 @@
     "**/styled-jsx/loader-utils": "1.4.2",
     "@types/react": "18.2.58",
     "@types/react-dom": "18.2.19",
+    "**/@walletconnect/core/es-toolkit": "1.54.0",
     "@walletconnect/sign-client": "2.26.0"
   }
 }
