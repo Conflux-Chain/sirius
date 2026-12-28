@@ -1517,10 +1517,10 @@
     react-popper "^2.2.3"
     styled-jsx "^3.2.5"
 
-"@cfxjs/sirius-next-common@0.11.0":
-  version "0.11.0"
-  resolved "https://registry.yarnpkg.com/@cfxjs/sirius-next-common/-/sirius-next-common-0.11.0.tgz#527991b2bcc1b866a7da11fae9411dc75164f9bd"
-  integrity sha512-YfNt5Jex5qnUtZQ49fAzXBJBrFuKiVdM4V1hgl4m4S4GFP/h7yKWv9I7NmTFZG4qmdFIAAHpOqL9IhSK7F/TZg==
+"@cfxjs/sirius-next-common@0.11.1":
+  version "0.11.1"
+  resolved "https://registry.yarnpkg.com/@cfxjs/sirius-next-common/-/sirius-next-common-0.11.1.tgz#bd395f0c73e4e6d632bce2a500e3093eb496236c"
+  integrity sha512-SmYAEAPODtd8JgnewJISaeLacp/c3AVEcrKl5PcLoz1xP2elArFZ0Ddgd/9DC/O3coIBTUU+dUhUTTnb7wNCmw==
   dependencies:
     "@cfx-kit/dapp-utils" "^0.2.12"
     "@radix-ui/react-popover" "^1.1.15"
