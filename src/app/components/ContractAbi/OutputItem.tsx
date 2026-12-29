@@ -127,9 +127,9 @@ const OutputItem = ({ output, value }: OutputParamsProps) => {
         );
       } else {
         valueComp = (
-          <span className="value">{`${
-            value !== false ? value.toString() : 'false'
-          }`}</span>
+          <span className="value" data-type={type}>
+            {value.toString()}
+          </span>
         );
       }
     } catch (error) {
@@ -183,6 +183,10 @@ const Container = styled.div`
     ${media.s} {
       width: 100%;
       max-width: 100%;
+    }
+    &[data-type='string'] {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
     &.with-icon {
       display: flex;
