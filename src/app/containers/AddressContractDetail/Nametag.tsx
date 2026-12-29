@@ -59,7 +59,7 @@ const Nametag = ({ address }) => {
               <div>
                 {t(translations.nametag.tip)} {nametag?.nameTag}
               </div>
-              {nametag?.desc}
+              <div style={{ whiteSpace: 'pre-line' }}>{nametag?.desc}</div>
             </>
           }
         >
