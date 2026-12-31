@@ -10,12 +10,19 @@ import { translations } from 'locales/i18n';
 import { Link } from '@cfxjs/sirius-next-common/dist/components/Link';
 import { StyledLabelWrapper } from './layouts';
 
-const Nametag = ({ address }) => {
+interface NametagProps {
+  address: string;
+  hideVerifiedLabel?: boolean;
+}
+
+const Nametag = ({ address, hideVerifiedLabel = false }: NametagProps) => {
   const { t } = useTranslation();
   const nametags = useNametag([address]);
   const nametag = nametags[address];
   // Older nametag records can return an empty string for labels.
-  const labels = Array.isArray(nametag?.labels) ? nametag.labels : [];
+  const labels = (Array.isArray(nametag?.labels) ? nametag.labels : []).filter(
+    label => !hideVerifiedLabel || label !== 'Verified',
+  );
   const nameTag = nametag?.nameTag;
   const { label: labelOfNametag } = useMemo(
     () => getLabelInfo(nameTag, 'nametag'),

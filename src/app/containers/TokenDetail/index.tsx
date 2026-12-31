@@ -155,7 +155,7 @@ export function TokenDetail() {
                 />
               </Tooltip>
             )}{' '}
-            <Nametag address={data.address || tokenAddress}></Nametag>
+            <Nametag address={data.address || tokenAddress} hideVerifiedLabel />
             <DropdownWrapper overlay={menu} trigger={['click']}>
               <span onClick={e => e.preventDefault()}>
                 {t(translations.general.address.more.title)}{' '}
